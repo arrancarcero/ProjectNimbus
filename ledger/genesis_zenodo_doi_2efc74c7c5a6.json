@@ -1,0 +1,18 @@
+{
+  "protocol": "Project Nimbus v1.0",
+  "signature": "Visigoth Horizon Vigil",
+  "timestamp_utc": "2026-12-16T22:30:35+00:00",
+  "challenge_id": "genesis_zenodo_doi",
+  "outcome": "PUBLISHED",
+  "metrics": {
+    "doi": "10.5281/zenodo.25308316",
+    "doi_url": "https://doi.org/10.5281/zenodo.25308316",
+    "zenodo_record_url": "https://zenodo.org/records/25308316",
+    "release_zip_sha256": "b7a2913d2638e7c293a35e0edea5392206cbf2c2bcf280da02d8c473415070f2",
+    "github_url": "https://github.com/arrancarcero/ProjectNimbus",
+    "manifold_url": "https://manifold.xyz/@arrancarcero7/contract/131289328/1",
+    "ipfs_bundle_uri": "ipfs://Qme1GC35QE9sipiUPBWgNjYrLFX28PRoq2JkrEJKnkiwpZ"
+  },
+  "notes": "Project Nimbus v1.0.0 archived on Zenodo with permanent citable DOI 10.5281/zenodo.25308316.",
+  "receipt_sha256": "2efc74c7c5a6c2df44e166f3eb8d43a7782829e8e0423822a17fdb8efbde0c0f"
+}

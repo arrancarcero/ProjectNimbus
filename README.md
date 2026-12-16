@@ -6,6 +6,11 @@
 <p align="center"><em>Where more failure is one's success.</em></p>
 
 <p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25308316"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25308316.svg" alt="DOI 10.5281/zenodo.25308316"/></a>
+</p>
+
+<p align="center">
+  <a href="https://doi.org/10.5281/zenodo.25308316"><strong>Zenodo DOI (10.5281/zenodo.25308316)</strong></a> •
   <a href="https://manifold.xyz/@arrancarcero7/contract/131289328/1"><strong>On-Chain Genesis Mint (#1)</strong></a> •
   <a href="WHITEPAPER.md"><strong>White Paper (MD)</strong></a> •
   <a href="WHITEPAPER.pdf"><strong>White Paper (PDF)</strong></a> •
@@ -49,6 +54,7 @@ Project Nimbus ships a portable, strict-IEEE (**no `--use_fast_math`**) **256-Bi
 
 | Artifact | Location / Identifier | `SHA-256` Digest |
 | :--- | :--- | :--- |
+| **Zenodo Citable DOI** | [`10.5281/zenodo.25308316`](https://doi.org/10.5281/zenodo.25308316) | `b7a2913d2638e7c293a35e0edea5392206cbf2c2bcf280da02d8c473415070f2` (`v1.0.0` zip) |
 | **On-Chain Genesis Mint (#1)** | `https://manifold.xyz/@arrancarcero7/contract/131289328/1` | [`genesis_mint_onchain`](ledger/genesis_mint_onchain_6e7d86609512.json) |
 | **Token Metadata URI** | `ipfs://QmUFYc7pY28dgvg5fPPHvJmTvkuJ1tjGnL1BruLb7yrnsG` | [`mint_metadata_pinned.json`](mint_metadata_pinned.json) |
 | **Genesis Bundle Folder** | `ipfs://Qme1GC35QE9sipiUPBWgNjYrLFX28PRoq2JkrEJKnkiwpZ` | [`SHA256SUMS.txt`](SHA256SUMS.txt) |
@@ -97,6 +103,23 @@ ProjectNimbus/
 │   ├── challenge_001_128bit_wall.py     # Balanced 64b–144b factoring gauntlet (GPU ECM/Brent + SIQS+1LP)
 │   └── challenge_002_dd106_zero_audit.py# Pre-registered 106-bit high-altitude Riemann-Siegel zero audit
 └── ledger/                              # Append-only SHA-256 Vault of Radiance receipts
+```
+
+---
+
+## Citation
+
+```bibtex
+@software{arrancarcero_2026_project_nimbus,
+  author       = {Arran (arrancarcero)},
+  title        = {{Project Nimbus (v1.0): Where More Failure Is One's Success — Open Systems-Engineering Protocol, 256-Bit/106-Bit GPU Compute Core, and Vault of Radiance Ledger}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.25308316},
+  url          = {https://doi.org/10.5281/zenodo.25308316}
+}
 ```
 
 ---
