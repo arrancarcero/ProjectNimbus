@@ -1,0 +1,12 @@
+{
+  "block_B_start": "10000000500.0",
+  "block_B_width": 12.0,
+  "predicted_dN_RvM": 40.466,
+  "predicted_gue_spacing_std_range": [
+    0.35,
+    0.55
+  ],
+  "predicted_unfolded_mean_spacing": 1.0,
+  "protocol": "Project Nimbus v1.0 \u2014 Pre-Registered Held-Out Zero Block Prediction",
+  "signature": "Visigoth Horizon Vigil"
+}

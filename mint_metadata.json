@@ -1,0 +1,72 @@
+{
+  "name": "Project Nimbus \u2014 Genesis White Paper (v1.0)",
+  "description": "Where more failure is one's success. Open protocol specification for a Human B.Y.O.AI verifiable systems-engineering arena, Public Idea Roundtable with blind democratic peer juries, Merit-First Referee steelmanning ledger, and failure-positive novel training signal economics.\n\nSignature \u2014 Visigoth Horizon Vigil\nAt the broken wall where old empires dim, we keep the watch and map the dark; every shattered path is a lantern left for the next mind crossing the rim.",
+  "external_url": "ipfs://<REPLACE_WITH_PINNED_FOLDER_CID>",
+  "animation_url": "ipfs://<REPLACE_WITH_WHITEPAPER_PDF_CID>",
+  "signature": {
+    "mark": "Visigoth Horizon Vigil",
+    "colophon": "At the broken wall where old empires dim, we keep the watch and map the dark; every shattered path is a lantern left for the next mind crossing the rim."
+  },
+  "attributes": [
+    {
+      "trait_type": "Project",
+      "value": "Project Nimbus"
+    },
+    {
+      "trait_type": "Document Type",
+      "value": "Genesis White Paper"
+    },
+    {
+      "trait_type": "Version",
+      "value": "1.0"
+    },
+    {
+      "trait_type": "Release Date",
+      "value": "2026-12-16"
+    },
+    {
+      "trait_type": "Signature",
+      "value": "Visigoth Horizon Vigil"
+    },
+    {
+      "trait_type": "Motto",
+      "value": "Where more failure is one's success."
+    },
+    {
+      "trait_type": "Architecture",
+      "value": "4-Layer Nimbus Protocol"
+    },
+    {
+      "trait_type": "Governance",
+      "value": "Blind Peer Jury + Mandatory Steelmanning"
+    },
+    {
+      "trait_type": "Execution Model",
+      "value": "Human B.Y.O.AI"
+    },
+    {
+      "trait_type": "License",
+      "value": "CC BY 4.0"
+    }
+  ],
+  "provenance": {
+    "whitepaper_md": {
+      "filename": "WHITEPAPER.md",
+      "encoding": "UTF-8 (LF)",
+      "bytes": 18180,
+      "sha256": "691aa467fb24222a12f7c7f4cf2fc7d95d3051b4aeb75ecef950126aced5e6ae"
+    },
+    "whitepaper_pdf": {
+      "filename": "WHITEPAPER.pdf",
+      "bytes": 330135,
+      "sha256": "2a510494579085f64e6f33e0d376b1ffb67b3015ff42db8f98fb2a9b992c02e1"
+    },
+    "nimbus_cover_png": {
+      "filename": "nimbus_cover.png",
+      "dimensions": "1024x1024",
+      "bytes": 2357752,
+      "sha256": "c662cada19a861508c2f47e7cc1e4a0ee5c063b81ee4e173abd15bc30fe56520"
+    }
+  },
+  "image": "ipfs://<REPLACE_WITH_NIMBUS_COVER_PNG_CID>"
+}

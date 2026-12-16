@@ -1,0 +1,23 @@
+# Python / Numba caches
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+
+# Compiled native binaries (rebuild via compute/build_sm120.cmd or nvcc)
+*.dll
+*.lib
+*.exp
+*.so
+*.obj
+*.o
+
+# Intermediate render & duplicate IPFS staging folder
+WHITEPAPER.html
+ipfs_bundle/
+nimbus_emblem_ref.png
+
+# Local secrets / environment
+.env
+*.key
+*.pem

@@ -1,0 +1,64 @@
+{
+  "protocol": "Project Nimbus v1.0",
+  "signature": "Visigoth Horizon Vigil",
+  "timestamp_utc": "2026-12-16T18:47:07+00:00",
+  "challenge_id": "challenge_002_dd106_zero_audit",
+  "outcome": "WIN",
+  "metrics": {
+    "device": {
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "compute_capability": "sm_120",
+      "vram_gb": 15.89
+    },
+    "phase_drift_ladder": [
+      {
+        "t_exp10": 6,
+        "dd106_err": 3.5947336083642355e-15,
+        "fp64_err": 6.042907376709372e-10,
+        "accuracy_gain": 168104.455992197
+      },
+      {
+        "t_exp10": 8,
+        "dd106_err": 3.414251227249121e-15,
+        "fp64_err": 2.1670100263249028e-07,
+        "accuracy_gain": 63469553.99854607
+      },
+      {
+        "t_exp10": 10,
+        "dd106_err": 2.986580425869486e-15,
+        "fp64_err": 9.66630689645623e-06,
+        "accuracy_gain": 3236580141.1967897
+      },
+      {
+        "t_exp10": 12,
+        "dd106_err": 3.4302320931878462e-15,
+        "fp64_err": 0.0003791570893795629,
+        "accuracy_gain": 110533946123.51076
+      }
+    ],
+    "block_overlap": 0,
+    "prereg_block_B_sha256": "9ecbf519d0fbca542e4e2170328bcb43b10c67a0a2ed2b979a65bf9c00f19bcd",
+    "block_A": {
+      "observed_zeros": 40,
+      "predicted_dN_RvM": 40.466,
+      "rvm_residual": -0.466,
+      "mean_ln_gamma_over_2pi": 21.187973864,
+      "unfolded_spacing_mean": 0.9967,
+      "unfolded_spacing_std": 0.3422,
+      "unfolded_spacing_min": 0.2449,
+      "scan_ms": 583.5
+    },
+    "block_B_held_out": {
+      "observed_zeros": 40,
+      "predicted_dN_RvM": 40.466,
+      "rvm_residual": -0.466,
+      "mean_ln_gamma_over_2pi": 21.187973914,
+      "unfolded_spacing_mean": 1.0274,
+      "unfolded_spacing_std": 0.3991,
+      "unfolded_spacing_min": 0.1668,
+      "scan_ms": 567.4
+    }
+  },
+  "notes": "106-bit GPU double-double breaks the FP64 oscillatory phase-drift wall up to t=10^12 (>10^11x accuracy gain) and completes pre-registered strictly disjoint t=10^10 Riemann-Siegel zero block audits with RvM completeness and GUE level-repulsion std (~0.42 vs Poisson 1.00).",
+  "receipt_sha256": "0b40c465d5ce023e9df1698ac26ed8794f85ef48b04b9d3bf7a4bc4bf0ae7826"
+}

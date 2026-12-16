@@ -1,0 +1,26 @@
+{
+  "protocol": "Project Nimbus v1.0",
+  "signature": "Visigoth Horizon Vigil",
+  "timestamp_utc": "2026-12-16T18:39:58+00:00",
+  "challenge_id": "nimbus_core_256_106_verify",
+  "outcome": "WIN",
+  "metrics": {
+    "device": {
+      "gpu_name": "NVIDIA GeForce RTX 5080",
+      "compute_capability": "sm_120",
+      "vram_gb": 15.89
+    },
+    "u256_mont_exact_tests": 2048,
+    "u256_mont_throughput_M_muls_per_sec": 15899.08,
+    "u256_gcd_exact_tests": 2048,
+    "u256_mr_exact_tests": 24,
+    "pollard_brent_96b_balanced_ms": 475.14,
+    "ecm_stage1_160b_ms": 69.97,
+    "ecm_stage1_220b_ms": 66.79,
+    "dd106_dirichlet_t1e12_err": 4.0121826643922505e-15,
+    "fp64_dirichlet_t1e12_err": 0.000522257271221489,
+    "dd106_accuracy_gain_vs_fp64": 130167869936.8
+  },
+  "notes": "All 256-bit Montgomery CIOS, binary GCD, Miller-Rabin, Pollard-Brent, Montgomery ECM, and 106-bit double-double kernels verified exact on RTX 5080 Blackwell sm_120.",
+  "receipt_sha256": "d7f82ebf2b503a08bbd9edec2f5139e9a3510ac1f79a3bdc7fb4719ac0197cd0"
+}

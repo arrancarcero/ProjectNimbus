@@ -1,0 +1,31 @@
+{
+  "protocol": "Project Nimbus v1.0",
+  "signature": "Visigoth Horizon Vigil",
+  "timestamp_utc": "2026-12-16T18:51:57+00:00",
+  "challenge_id": "challenge_003_modal_airgapped_burst",
+  "outcome": "WIN",
+  "metrics": {
+    "N_bits": 160,
+    "N_digits": 49,
+    "N_hex": "0xbca280a8aa064f10bc42008c98c24f7ac72edd45",
+    "mode": "ecm",
+    "B1": 100000,
+    "shards": 4,
+    "total_curves": 16384,
+    "block_network": true,
+    "wall_sec": 6.14,
+    "hits": 4,
+    "gpus_used": [
+      "NVIDIA H100 80GB HBM3"
+    ],
+    "shard_kernel_ms": [
+      623.3,
+      455.3,
+      454.2,
+      289.3
+    ],
+    "factor_bits": 80
+  },
+  "notes": "Air-gapped (block_network=True) multi-GPU Modal burst compiling and executing the exact same Project Nimbus 256-bit Montgomery CUDA core.",
+  "receipt_sha256": "b36360e8968faa6f308c75f836477225a15260c9df0884f5c030bd570b46c20f"
+}
