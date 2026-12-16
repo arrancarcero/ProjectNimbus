@@ -1,0 +1,36 @@
+{
+  "title": "Project Nimbus (v1.0): Where More Failure Is One's Success — Open Systems-Engineering Protocol, 256-Bit/106-Bit GPU Compute Core, and Vault of Radiance Ledger",
+  "description": "Open protocol specification, verifiable 256-bit Montgomery CIOS and 106-bit double-double CUDA/Modal compute engine, and SHA-256 Vault of Radiance verification ledger for Project Nimbus. Includes leak-free 64-bit to 160-bit factoring benchmarks (local RTX 5080 Blackwell sm_120 and 4x air-gapped Modal H100 sm_90), pre-registered strictly disjoint high-altitude Riemann-Siegel zero block audits at t = 10^10 and phase-drift benchmarks to t = 10^12, Genesis White Paper (v1.0), and IPFS/on-chain provenance. Signature: Visigoth Horizon Vigil.",
+  "upload_type": "software",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Arran (arrancarcero)"
+    }
+  ],
+  "keywords": [
+    "Project Nimbus",
+    "Verifiable Computing",
+    "256-bit Montgomery Arithmetic",
+    "Double-Double Precision CUDA",
+    "Elliptic Curve Method",
+    "Self-Initializing Quadratic Sieve",
+    "Riemann-Siegel Zero Audit",
+    "Multi-Agent Verification",
+    "RLVR",
+    "Visigoth Horizon Vigil"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://manifold.xyz/@arrancarcero7/contract/131289328/1",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://gateway.pinata.cloud/ipfs/Qme1GC35QE9sipiUPBWgNjYrLFX28PRoq2JkrEJKnkiwpZ",
+      "relation": "isIdenticalTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Signature — Visigoth Horizon Vigil. At the broken wall where old empires dim, we keep the watch and map the dark; every shattered path is a lantern left for the next mind crossing the rim."
+}
