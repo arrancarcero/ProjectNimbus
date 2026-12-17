@@ -49,6 +49,7 @@ Project Nimbus ships a portable, strict-IEEE (**no `--use_fast_math`**) **256-Bi
 | **Challenge #3: 160-Bit Balanced Semiprime (49d)** | **4× Air-Gapped Modal H100 (`sm_90`)** | **4 / 4 shards hit**, recovering both 80-bit prime factors in **`454.2 ms` kernel time** (`6.14 s` wall, `block_network=True`) | [`challenge_003_modal_airgapped_burst`](ledger/challenge_003_modal_airgapped_burst_b36360e8968f.json) |
 | **v1.1 Formal Core: Lean 4 Verifier & Payout Proofs** | Lean `4.36.0` Core (Local CPU) | **15 / 15 theorems machine-checked** (`1.12 s`), **0 warnings**, **0 `sorryAx`**, standard axioms only | [`formal_lean4_verifier_core`](ledger/formal_lean4_verifier_core_617154dd9855.json) |
 | **v1.1 Challenge #4: ZK Proof-of-Factorization (160b)** | **Air-Gapped Modal CPU (`block_network=True`)** | **Groth16 BN254** (`938` R1CS constraints, `1.54 s` prove): honest proof **PASS**, front-runner hijack / wrong-$N$ replay / trivial $1\cdot N$ **ALL REJECTED** | [`challenge_004_zk_groth16_factor_witness`](ledger/challenge_004_zk_groth16_factor_witness_18216e906663.json) |
+| **v1.1 Challenge #4b: Live EVM `ecPairing` & Bounty Vault** | **Air-Gapped Modal Foundry Anvil (`chain-id 84532`)** | **`solc 0.8.24` (`228,690` gas verify, `314,954` gas claim):** **6 / 6 PASS** — front-runner reverted, genuine claimant paid exact `0.01 ETH`, double-claim reverted | [`challenge_004_evm_bounty_vault_audit`](ledger/challenge_004_evm_bounty_vault_audit_44e476f70d3c.json) |
 
 ---
 
@@ -77,6 +78,7 @@ To prevent mempool front-runners from stealing factoring witnesses submitted to 
    - Proves knowledge of private `(p, q, salt)` with `Num2Bits(120)` range checks on `p`, `q`, `p - 2`, and `q - 2` (forcing $2 \le p, q < 2^{120}$ so $p \cdot q < 2^{240} < r_{\text{BN254}}$ — sealing both trivial $1 \cdot N$ cheats and field wraparound), `p * q === N`, and `commitment === Poseidon(4)([claimant, p, q, salt])`.
    - **Live Air-Gapped Modal Audit (`block_network=True`, Circom `2.1.9` + `snarkjs 0.7.4`):** Compiled to **`938` R1CS constraints**, proved Challenge #3's actual 160-bit balanced semiprime in **`1.54 s`** (`223 ms` witness, `1.06 s` CLI verify) without exposing `(p, q, salt)` in [`zk/proof_160b_challenge3.json`](zk/proof_160b_challenge3.json) or [`zk/public_160b_challenge3.json`](zk/public_160b_challenge3.json), and exported the on-chain verifier [`zk/NimbusFactorVerifier.sol`](zk/NimbusFactorVerifier.sol).
    - **Adversarial Audit (`4 / 4` Passed):** Honest proof accepted (`OK!`); front-runner swapping `claimant` address rejected (`INVALID`); replay against `N + 2` rejected (`INVALID`); trivial `1 * N` witness rejected at circuit constraint generation.
+   - **Live EVM `ecPairing` & Bounty Escrow Audit ([`zk/NimbusBountyVault.sol`](zk/NimbusBountyVault.sol) + [`zk/modal_evm_verify.py`](zk/modal_evm_verify.py)):** Compiled with `solc 0.8.24` (`evmVersion: paris`, optimizer 200 runs) and executed on Foundry Anvil (`chain-id 84532`, Base Sepolia OP-Stack simulation): `Groth16Verifier.verifyProof` verified Challenge #3's real proof in **`228,690` gas** (`claimBounty` tx: **`314,954` gas**), reverted the front-runner (`0xdead...beef`), paid the exact `0.01 ETH` escrow to the genuine claimant, and reverted double-claim replay (**`6 / 6` PASS**). Ready for one-command Base Sepolia deployment via [`zk/deploy_base_sepolia.py`](zk/deploy_base_sepolia.py).
    - *Setup Scope Note:* This prototype runs a local deterministic Powers-of-Tau ceremony for reproducible auditing; production mainnet bounty deployments should use a public multi-party ceremony (e.g., Perpetual Powers of Tau / Hermez) or a universal zkVM verifier key.
 2. **SP1 RISC-V zkVM 256-Bit Rust Guest ([`zk/sp1_factor_witness/`](zk/sp1_factor_witness/)):**
    - Reference `sp1-zkvm` Rust guest ([`program/src/main.rs`](zk/sp1_factor_witness/program/src/main.rs)) generalizing the witness verifier to arbitrary **256-bit+** moduli (`[u64; 4]` wide multiplication with zero overflow + SP1 SHA-256 precompile claimant binding) without circuit-specific ceremonies.
@@ -108,12 +110,20 @@ python challenges\challenge_001_128bit_wall.py
 python challenges\challenge_002_dd106_zero_audit.py
 ```
 
-### Air-Gapped Multi-GPU Cloud Burst & Live ZK Prover (Modal)
+### Air-Gapped Multi-GPU Cloud Burst, Live ZK Prover & EVM Audit (Modal)
 ```powershell
 pip install modal
 modal setup
 modal run compute\modal_hp_burst.py --b1 100000 --curves-per-shard 4096 --shards 4 --gpu H100
 modal run zk\modal_groth16_factor.py
+modal run zk\modal_evm_verify.py
+```
+
+### Base Sepolia Testnet Deployment (`Chain ID 84532`)
+```powershell
+pip install web3
+$env:BASE_SEPOLIA_PRIVATE_KEY = "0x<your-testnet-private-key>"
+python zk\deploy_base_sepolia.py
 ```
 
 ### Lean 4 Formal Core Verification (Pure Lean 4.36 Core)
@@ -148,6 +158,11 @@ ProjectNimbus/
 │   ├── nimbus_factor_160.circom         # Front-run-proof Groth16 BN254 Circom circuit (938 constraints)
 │   ├── modal_groth16_factor.py          # Air-gapped Modal prover, verifier & 4-test adversarial audit
 │   ├── NimbusFactorVerifier.sol         # Exported BN254 Groth16 Solidity verifier contract
+│   ├── NimbusBountyVault.sol            # Front-run-proof ETH bounty escrow (binds msg.sender == claimant)
+│   ├── modal_evm_verify.py              # Air-gapped solc 0.8.24 + Foundry Anvil ecPairing EVM audit
+│   ├── deploy_base_sepolia.py           # One-command Base Sepolia (chain 84532) deployment script
+│   ├── compiled_artifacts.json          # Pre-audited solc 0.8.24 ABI + bytecode for Base Sepolia
+│   ├── challenge3_solidity_calldata.json# Verified Solidity calldata (Fp2-swapped G2) for Challenge #3
 │   ├── proof_160b_challenge3.json       # Verified Groth16 proof for Challenge #3 (160-bit semiprime)
 │   ├── public_160b_challenge3.json      # Public signals [commitment, N, claimant] (zero factor leakage)
 │   ├── verification_key.json            # Groth16 verification key
@@ -163,11 +178,11 @@ ProjectNimbus/
 ```bibtex
 @software{arrancarcero_2026_project_nimbus,
   author       = {Arran (arrancarcero)},
-  title        = {{Project Nimbus (v1.0): Where More Failure Is One's Success — Open Systems-Engineering Protocol, 256-Bit/106-Bit GPU Compute Core, and Vault of Radiance Ledger}},
+  title        = {{Project Nimbus (v1.1): Where More Failure Is One's Success — Lean 4 Formal Verifier Core, Front-Run-Proof Groth16/SP1 ZK Witness, 256-Bit/106-Bit GPU Compute Core, and Vault of Radiance Ledger}},
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {1.0.0},
+  version      = {1.1.0},
   doi          = {10.5281/zenodo.25308315},
   url          = {https://doi.org/10.5281/zenodo.25308315}
 }

@@ -1,0 +1,40 @@
+{
+  "protocol": "Project Nimbus v1.0",
+  "signature": "Visigoth Horizon Vigil",
+  "timestamp_utc": "2026-12-17T06:04:02+00:00",
+  "challenge_id": "challenge_004_evm_bounty_vault_audit",
+  "outcome": "VERIFIED_EVM_ECPAIRING_PASS",
+  "metrics": {
+    "solc_version": "0.8.24",
+    "evm_version": "paris (Base Sepolia chain-id 84532 simulation via Foundry Anvil)",
+    "air_gapped_sandbox": true,
+    "verifier_sol_sha256": "81cc9b8a783167c6c8cb48467f04a93874f6767e33bad0d3628c9db134fdfa75",
+    "vault_sol_sha256": "ed9b49bfdd117a70f880cb0d85e53c8271e4f98251d9df2be90f5d0f63638a44",
+    "gas_metrics": {
+      "deploy_verifier_gas": 392849,
+      "deploy_vault_gas": 538545,
+      "create_bounty_gas": 117252,
+      "verify_proof_call_gas": 228690,
+      "claim_bounty_tx_gas": 314954
+    },
+    "evm_tests": {
+      "direct_ecPairing_verify_true": true,
+      "direct_hijack_verify_false": true,
+      "frontrunner_claimBounty_reverted": true,
+      "genuine_claimBounty_succeeded": true,
+      "genuine_claimant_paid_exact_bounty": true,
+      "double_claim_replay_reverted": true
+    },
+    "payout_accounting": {
+      "bounty_wei": 10000000000000000,
+      "vault_bal_before": 10000000000000000,
+      "vault_bal_after": 0,
+      "claimant_net_wei": 9996023737600000,
+      "simulated_opstack_l1_fee_wei": 3976262400000,
+      "event_BountyClaimed_verified": true
+    },
+    "bounty_winner": "0x4e696D6275735661756c74303030303030303031"
+  },
+  "notes": "Compiled NimbusFactorVerifier.sol and NimbusBountyVault.sol with solc 0.8.24 and executed Challenge #3's real Groth16 BN254 proof on Foundry Anvil (Base Sepolia chain-id 84532) against live ecPairing precompile 0x08. Confirmed exact gas costs, front-runner revert, genuine claimant 0.01 ETH payout, and replay revert.",
+  "receipt_sha256": "44e476f70d3ce723b255514cbc53b84b32f07d65fc5fc3fb8cd78bf7723bb840"
+}

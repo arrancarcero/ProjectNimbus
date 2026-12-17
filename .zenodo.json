@@ -1,7 +1,8 @@
 {
-  "title": "Project Nimbus (v1.0): Where More Failure Is One's Success — Open Systems-Engineering Protocol, 256-Bit/106-Bit GPU Compute Core, and Vault of Radiance Ledger",
-  "description": "Open protocol specification, verifiable 256-bit Montgomery CIOS and 106-bit double-double CUDA/Modal compute engine, and SHA-256 Vault of Radiance verification ledger for Project Nimbus. Includes leak-free 64-bit to 160-bit factoring benchmarks (local RTX 5080 Blackwell sm_120 and 4x air-gapped Modal H100 sm_90), pre-registered strictly disjoint high-altitude Riemann-Siegel zero block audits at t = 10^10 and phase-drift benchmarks to t = 10^12, Genesis White Paper (v1.0), and IPFS/on-chain provenance. Signature: Visigoth Horizon Vigil.",
+  "title": "Project Nimbus (v1.1): Where More Failure Is One's Success — Lean 4 Formal Verifier Core, Front-Run-Proof Groth16/SP1 ZK Witness, 256-Bit/106-Bit GPU Compute Core, and Vault of Radiance Ledger",
+  "description": "Open systems-engineering protocol, formally verified Lean 4 core, zero-knowledge front-run-proof factorization witness suite, portable 256-bit Montgomery CIOS and 106-bit double-double CUDA/Modal compute engine, and SHA-256 Vault of Radiance verification ledger for Project Nimbus (v1.1.0). New in v1.1: (1) 15 machine-checked theorems in pure Lean 4.36.0 core (zero Mathlib, zero sorryAx, standard axioms only, with explicit scope boundary) certifying 4-limb 256-bit Montgomery CIOS reduction, Hensel lifting, single-subtraction <2N bound, Failure-Positive payout solvency/dust conservation, and NP-witness factorization soundness; (2) live air-gapped Modal Groth16 BN254 proof-of-factorization circuit (938 R1CS constraints, Poseidon claimant binding) audited against Challenge #3's 160-bit balanced semiprime with 4/4 honest and adversarial checks passing; (3) real EVM ecPairing precompile verification on Foundry Anvil (Base Sepolia chain-id 84532) for Groth16Verifier and NimbusBountyVault plus one-command Base Sepolia deployment; and (4) SP1 RISC-V zkVM 256-bit Rust guest blueprint. Retains all v1.0 64b–160b factoring benchmarks (RTX 5080 sm_120 and 4x air-gapped Modal H100 sm_90), 106-bit Riemann-Siegel zero-block audits, Genesis White Paper, and IPFS/on-chain provenance. Signature: Visigoth Horizon Vigil.",
   "upload_type": "software",
+  "version": "1.1.0",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -11,6 +12,10 @@
   "keywords": [
     "Project Nimbus",
     "Verifiable Computing",
+    "Lean 4 Formal Verification",
+    "Groth16 zk-SNARK",
+    "Zero-Knowledge Proof of Factorization",
+    "SP1 zkVM",
     "256-bit Montgomery Arithmetic",
     "Double-Double Precision CUDA",
     "Elliptic Curve Method",
@@ -21,6 +26,11 @@
     "Visigoth Horizon Vigil"
   ],
   "related_identifiers": [
+    {
+      "identifier": "https://github.com/arrancarcero/ProjectNimbus",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
     {
       "identifier": "https://manifold.xyz/@arrancarcero7/contract/131289328/1",
       "relation": "isSupplementedBy",
