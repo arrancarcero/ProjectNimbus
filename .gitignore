@@ -21,3 +21,14 @@ nimbus_emblem_ref.png
 .env
 *.key
 *.pem
+
+# Large ZK ceremony / build intermediates (regenerate via zk/modal_groth16_factor.py)
+*.ptau
+*.zkey
+*.r1cs
+*.wtns
+*.wasm
+*.sym
+*_js/
+node_modules/
+target/

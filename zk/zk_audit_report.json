@@ -1,0 +1,41 @@
+{
+  "protocol": "Project Nimbus v1.1",
+  "proof_system": "Groth16 over BN254",
+  "circuit": "zk/nimbus_factor_160.circom",
+  "circuit_sha256": "ce3cc992463d3c1fddf22bb8d0d708b0028cf819db550c5f7a78a8b94fe03aee",
+  "circom_version": "circom compiler 2.1.9",
+  "node_version": "v20.19.2",
+  "snarkjs_version": "0.7.4",
+  "circomlib_version": "2.0.5",
+  "air_gapped_sandbox": true,
+  "challenge_modulus_bits": 160,
+  "challenge_modulus_N": "1076914193403082216234851634705930082989915430213",
+  "claimant_address": "0x4e696d6275735661756c74303030303030303031",
+  "poseidon_commitment": "8768880480066269246658870165487949833767166165303447372925052991400403900359",
+  "r1cs": {
+    "constraints": 938,
+    "wires": 938,
+    "private_inputs": 3,
+    "public_inputs": 2,
+    "public_outputs": -1,
+    "labels": 1819
+  },
+  "timings_ms": {
+    "compile_ms": 1524.41,
+    "setup_ms": 18588.46,
+    "witness_ms": 223.11,
+    "prove_ms": 1536.45,
+    "verify_ms": 1059.32
+  },
+  "tests": {
+    "honest_proof_verified": true,
+    "frontrunner_claimant_hijack_rejected": true,
+    "wrong_modulus_replay_rejected": true,
+    "trivial_1_times_N_witness_rejected": true
+  },
+  "artifacts": {
+    "proof_json_sha256": "19c68ecbd7105ef40230a4d6fb05fbbad1303f59e1c4836849d19d2948772357",
+    "verification_key_sha256": "15349de49edb955a2664e2ffa8088cfac0629245f9a83f3ba9729d089505f49c",
+    "solidity_verifier_sha256": "81cc9b8a783167c6c8cb48467f04a93874f6767e33bad0d3628c9db134fdfa75"
+  }
+}

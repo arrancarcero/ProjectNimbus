@@ -1,0 +1,11 @@
+[package]
+name = "nimbus-sp1-factor-witness"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Project Nimbus v1.1 SP1 RISC-V zkVM guest program for arbitrary 256-bit+ front-run-proof factorization witnesses"
+
+[dependencies]
+sp1-zkvm = "4.1"
+sha2 = "0.10"
+serde = { version = "1.0", features = ["derive"] }

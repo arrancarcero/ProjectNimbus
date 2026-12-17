@@ -1,0 +1,40 @@
+{
+  "protocol": "Project Nimbus v1.0",
+  "signature": "Visigoth Horizon Vigil",
+  "timestamp_utc": "2026-12-17T05:28:47+00:00",
+  "challenge_id": "formal_lean4_verifier_core",
+  "outcome": "VERIFIED_LEAN4_KERNEL_PASS",
+  "metrics": {
+    "lean_version": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "file": "formal/NimbusVerifierCore.lean",
+    "file_sha256": "e374cdeea1c48732a9ed2e2313bf8eb671b14d130dceba8e3ac9bba17b03ce20",
+    "theorems_verified": 15,
+    "warnings": 0,
+    "sorry_count": 0,
+    "allowed_axioms_only": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "compile_seconds": 1.12,
+    "theorems": [
+      "NimbusVerifierCore.factor_witness_sound",
+      "NimbusVerifierCore.jury_rejected_earns_zero",
+      "NimbusVerifierCore.mont_cios_4limb_congruence",
+      "NimbusVerifierCore.mont_cios_upper_bound",
+      "NimbusVerifierCore.mont_cond_sub_exact",
+      "NimbusVerifierCore.mont_roundtrip_exact",
+      "NimbusVerifierCore.mont_step_congruence",
+      "NimbusVerifierCore.mont_step_divisible",
+      "NimbusVerifierCore.newton_hensel_lift",
+      "NimbusVerifierCore.nimbus_score_monotone",
+      "NimbusVerifierCore.odd_inv_mod2",
+      "NimbusVerifierCore.payout_pool_solvency",
+      "NimbusVerifierCore.payout_rounding_dust_lt_contributors",
+      "NimbusVerifierCore.sum_scaled_conservation",
+      "NimbusVerifierCore.unverified_earns_zero"
+    ]
+  },
+  "notes": "Machine-checked 256-bit Montgomery CIOS algebraic identity (Hensel lift, 4-limb congruence, <2N single-subtraction bound, roundtrip), Failure-Positive Payout Conservation & integer-floor solvency/dust bounds, and NP-witness factorization soundness in pure Lean 4 core (zero Mathlib, zero sorryAx).",
+  "receipt_sha256": "617154dd9855858ee1bc6ab2792fd97c7d7cf3bee88ce88a154aac7696f6a658"
+}

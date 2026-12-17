@@ -47,6 +47,39 @@ Project Nimbus ships a portable, strict-IEEE (**no `--use_fast_math`**) **256-Bi
 | **Challenge #2: 106-Bit Oscillatory Phase Sum** | RTX 5080 (`sm_120`) | At $t = 10^{12}$ vs. 50-digit `mpmath`: **`3.43e-15`** err vs. `3.79e-04` FP64 (**110.5 billion×** gain) | [`challenge_002_dd106_zero_audit`](ledger/challenge_002_dd106_zero_audit_0b40c465d5ce.json) |
 | **Challenge #2: Disjoint $t = 10^{10}$ Zero Blocks** | RTX 5080 (`sm_120`) | Pre-registered `overlap == 0` blocks ($39{,}894$ terms): **40 zeros** (`RvM = 40.466`), GUE `std = 0.34–0.40` in `~570 ms` | [`challenge_002_dd106_zero_audit`](ledger/challenge_002_dd106_zero_audit_0b40c465d5ce.json) |
 | **Challenge #3: 160-Bit Balanced Semiprime (49d)** | **4× Air-Gapped Modal H100 (`sm_90`)** | **4 / 4 shards hit**, recovering both 80-bit prime factors in **`454.2 ms` kernel time** (`6.14 s` wall, `block_network=True`) | [`challenge_003_modal_airgapped_burst`](ledger/challenge_003_modal_airgapped_burst_b36360e8968f.json) |
+| **v1.1 Formal Core: Lean 4 Verifier & Payout Proofs** | Lean `4.36.0` Core (Local CPU) | **15 / 15 theorems machine-checked** (`1.12 s`), **0 warnings**, **0 `sorryAx`**, standard axioms only | [`formal_lean4_verifier_core`](ledger/formal_lean4_verifier_core_617154dd9855.json) |
+| **v1.1 Challenge #4: ZK Proof-of-Factorization (160b)** | **Air-Gapped Modal CPU (`block_network=True`)** | **Groth16 BN254** (`938` R1CS constraints, `1.54 s` prove): honest proof **PASS**, front-runner hijack / wrong-$N$ replay / trivial $1\cdot N$ **ALL REJECTED** | [`challenge_004_zk_groth16_factor_witness`](ledger/challenge_004_zk_groth16_factor_witness_18216e906663.json) |
+
+---
+
+## Formal Verification — Lean 4 Verifier & Payout Core (`v1.1`)
+
+[`formal/NimbusVerifierCore.lean`](formal/NimbusVerifierCore.lean) machine-checks **15 theorems** in pure **Lean 4.36.0 core** (zero Mathlib, zero external dependencies, zero warnings, zero `sorryAx`, verified strictly under `[propext, Classical.choice, Quot.sound]` in `1.12 s` via [`formal/verify_lean_core.py`](formal/verify_lean_core.py)):
+
+| Domain | Machine-Checked Theorems | Core Property Certified |
+| :--- | :--- | :--- |
+| **256-Bit Montgomery CIOS & Hensel Lifting** (8 theorems) | `newton_hensel_lift`, `odd_inv_mod2`, `mont_step_divisible`, `mont_step_congruence`, `mont_cios_4limb_congruence`, `mont_cios_upper_bound`, `mont_cond_sub_exact`, `mont_roundtrip_exact` | Quadratic Hensel lift (`mod 2 → 2^64`), exact 4-limb CIOS reduction (`t4·R ≡ a·b mod N`), strict `< 2N` bound proving **at most one** conditional subtraction reaches `[0, N)`, and exact Montgomery roundtrip. |
+| **Failure-Positive Payout Conservation & Anti-Spam** (6 theorems) | `unverified_earns_zero`, `jury_rejected_earns_zero`, `nimbus_score_monotone`, `sum_scaled_conservation`, `payout_pool_solvency`, `payout_rounding_dust_lt_contributors` | Unverified claims (`V = 0`) and jury-rejected spam (`J = 0`) earn strictly `0`; integer-floor payouts satisfy $\sum \lfloor P\cdot s_i / D \rfloor \le P$ (pool can **never** be overdrawn) with total rounding dust strictly $\le k$ base units for $k$ contributors. |
+| **NP-Witness Factorization Soundness** (1 theorem) | `factor_witness_sound` | Any witness `(p, q)` with `1 < p`, `1 < q`, `p * q = N` certifies `1 < p < N`, `1 < q < N`, `p ∣ N`, and `q ∣ N`. |
+
+### What Lean Proves vs. Does Not Prove (Explicit Scope Boundary)
+
+- **What Lean Proves:** The exact algebraic correctness of the 4-limb CIOS reduction, Hensel lifting, single-subtraction upper bound, integer-floor payout solvency/dust bounds, anti-spam zero gates, and NP-witness factorization soundness as stated in `formal/NimbusVerifierCore.lean`.
+- **What Lean Does NOT Prove:** Absence of CUDA C++ memory/pointer bugs, PTX compiler miscompilation, or hardware bit-flips in `compute/nimbus_hp_math.cuh` / `nimbus_hp_kernels.cu` (tested empirically by `compute/verify_and_benchmark.py`); economic equilibrium, juror honesty, or social Sybil resistance; asymptotic factoring complexity (`SIQS`, `ECM`, `GNFS`); or cryptographic soundness of external zkSNARK/zkVM circuits.
+
+---
+
+## Zero-Knowledge Witness Prototype — Front-Run-Proof Bounty Claims (`v1.1`)
+
+To prevent mempool front-runners from stealing factoring witnesses submitted to Nimbus bounties, [`zk/`](zk/) ships **both** a live-verified Groth16 BN254 circuit and an SP1 RISC-V 256-bit Rust guest blueprint:
+
+1. **Live Groth16 BN254 Circuit ([`zk/nimbus_factor_160.circom`](zk/nimbus_factor_160.circom) + [`zk/modal_groth16_factor.py`](zk/modal_groth16_factor.py)):**
+   - Proves knowledge of private `(p, q, salt)` with `Num2Bits(120)` range checks on `p`, `q`, `p - 2`, and `q - 2` (forcing $2 \le p, q < 2^{120}$ so $p \cdot q < 2^{240} < r_{\text{BN254}}$ — sealing both trivial $1 \cdot N$ cheats and field wraparound), `p * q === N`, and `commitment === Poseidon(4)([claimant, p, q, salt])`.
+   - **Live Air-Gapped Modal Audit (`block_network=True`, Circom `2.1.9` + `snarkjs 0.7.4`):** Compiled to **`938` R1CS constraints**, proved Challenge #3's actual 160-bit balanced semiprime in **`1.54 s`** (`223 ms` witness, `1.06 s` CLI verify) without exposing `(p, q, salt)` in [`zk/proof_160b_challenge3.json`](zk/proof_160b_challenge3.json) or [`zk/public_160b_challenge3.json`](zk/public_160b_challenge3.json), and exported the on-chain verifier [`zk/NimbusFactorVerifier.sol`](zk/NimbusFactorVerifier.sol).
+   - **Adversarial Audit (`4 / 4` Passed):** Honest proof accepted (`OK!`); front-runner swapping `claimant` address rejected (`INVALID`); replay against `N + 2` rejected (`INVALID`); trivial `1 * N` witness rejected at circuit constraint generation.
+   - *Setup Scope Note:* This prototype runs a local deterministic Powers-of-Tau ceremony for reproducible auditing; production mainnet bounty deployments should use a public multi-party ceremony (e.g., Perpetual Powers of Tau / Hermez) or a universal zkVM verifier key.
+2. **SP1 RISC-V zkVM 256-Bit Rust Guest ([`zk/sp1_factor_witness/`](zk/sp1_factor_witness/)):**
+   - Reference `sp1-zkvm` Rust guest ([`program/src/main.rs`](zk/sp1_factor_witness/program/src/main.rs)) generalizing the witness verifier to arbitrary **256-bit+** moduli (`[u64; 4]` wide multiplication with zero overflow + SP1 SHA-256 precompile claimant binding) without circuit-specific ceremonies.
 
 ---
 
@@ -75,11 +108,17 @@ python challenges\challenge_001_128bit_wall.py
 python challenges\challenge_002_dd106_zero_audit.py
 ```
 
-### Air-Gapped Multi-GPU Cloud Burst (Modal)
+### Air-Gapped Multi-GPU Cloud Burst & Live ZK Prover (Modal)
 ```powershell
 pip install modal
 modal setup
 modal run compute\modal_hp_burst.py --b1 100000 --curves-per-shard 4096 --shards 4 --gpu H100
+modal run zk\modal_groth16_factor.py
+```
+
+### Lean 4 Formal Core Verification (Pure Lean 4.36 Core)
+```powershell
+python formal\verify_lean_core.py
 ```
 
 ---
@@ -102,6 +141,18 @@ ProjectNimbus/
 ├── challenges/
 │   ├── challenge_001_128bit_wall.py     # Balanced 64b–144b factoring gauntlet (GPU ECM/Brent + SIQS+1LP)
 │   └── challenge_002_dd106_zero_audit.py# Pre-registered 106-bit high-altitude Riemann-Siegel zero audit
+├── formal/
+│   ├── NimbusVerifierCore.lean          # 15 Lean 4.36 theorems (256b CIOS, Payout Conservation, NP Witness)
+│   └── verify_lean_core.py              # Reproducible Lean 4 kernel checker + Vault receipt logger
+├── zk/
+│   ├── nimbus_factor_160.circom         # Front-run-proof Groth16 BN254 Circom circuit (938 constraints)
+│   ├── modal_groth16_factor.py          # Air-gapped Modal prover, verifier & 4-test adversarial audit
+│   ├── NimbusFactorVerifier.sol         # Exported BN254 Groth16 Solidity verifier contract
+│   ├── proof_160b_challenge3.json       # Verified Groth16 proof for Challenge #3 (160-bit semiprime)
+│   ├── public_160b_challenge3.json      # Public signals [commitment, N, claimant] (zero factor leakage)
+│   ├── verification_key.json            # Groth16 verification key
+│   ├── zk_audit_report.json             # Canonical timing, R1CS & adversarial audit report
+│   └── sp1_factor_witness/              # SP1 RISC-V zkVM 256-bit Rust guest blueprint
 └── ledger/                              # Append-only SHA-256 Vault of Radiance receipts
 ```
 
