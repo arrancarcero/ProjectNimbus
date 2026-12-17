@@ -1,0 +1,15 @@
+{
+  "protocol": "Project Nimbus v1.0",
+  "signature": "Visigoth Horizon Vigil",
+  "timestamp_utc": "2026-12-17T02:00:07+00:00",
+  "challenge_id": "genesis_zenodo_doi_concept",
+  "outcome": "PUBLISHED",
+  "metrics": {
+    "concept_doi": "10.5281/zenodo.25308315",
+    "version_doi": "10.5281/zenodo.25308316",
+    "doi_url": "https://doi.org/10.5281/zenodo.25308315",
+    "release_zip_sha256": "b7a2913d2638e7c293a35e0edea5392206cbf2c2bcf280da02d8c473415070f2"
+  },
+  "notes": "Published Zenodo Concept DOI 10.5281/zenodo.25308315 (v1.0.0 record 10.5281/zenodo.25308316) live.",
+  "receipt_sha256": "7d0a6eb9478dd80f3f5e0d3623cc0213a5bc611d8af4c5c875a504a0748688ff"
+}
